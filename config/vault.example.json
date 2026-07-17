@@ -1,0 +1,5 @@
+{
+  "profile": {"name": "Your Name", "email": "you@example.com",
+              "phone": "+91XXXXXXXXXX", "resume_path": "storage/resume.pdf"},
+  "sessions": {"linkedin": "storage/sessions/linkedin.json"}
+}
