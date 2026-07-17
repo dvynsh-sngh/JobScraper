@@ -3,7 +3,7 @@
 > Append-only. Every entry: what changed, why, and (for major/structural
 > changes) a short before/after code sketch. Newest at the bottom.
 > Entries here originate from [[kanban]] items moved to Done by the
-> `context_manager` skill (see [[ctx_mngr_guidebook]]) — don't edit past
+> `context_manager` skill (see [[ctx_guidebook]]) — don't edit past
 > entries, append corrections as new ones if something was wrong.
 
 ---
@@ -61,12 +61,12 @@ flows), `core/{message,queue,datastore}.py` (ported as-is from v1).
 ### 2026-07-17 — context management system added
 
 Added `.claude/context/{docs,architecture,kanban,action_history,
-ctx_mngr_guidebook}.md` and `.claude/skills/context_manager/` skill.
+ctx_guidebook}.md` and `.claude/skills/context_manager/` skill.
 Reason: repo had no standing handoff docs — a new agent had to re-derive
 current state, past trade-offs, and open work from source + an ad hoc
 `../claude_chat.txt` transcript each time. This entry itself is the
 bootstrap; `context_manager` maintains these files going forward (see
-[[ctx_mngr_guidebook]]).
+[[ctx_guidebook]]).
 
 ---
 

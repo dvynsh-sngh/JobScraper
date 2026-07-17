@@ -2,7 +2,7 @@
 
 > Read this first. Last updated: 2026-07-17. Keep this file in sync with
 > reality — when you change code, update the relevant section here in the
-> same session. See [[ctx_mngr_guidebook]] for the update workflow.
+> same session. See [[ctx_guidebook]] for the update workflow.
 
 ## What this project is
 
@@ -11,9 +11,6 @@ notify → act, built on LangGraph + LangChain. A new agent is *one Python
 file* under `agents/` (Pydantic schemas + prompts + rule functions), not new
 pipeline code. Two example agents ship: `job_finder` and `ecommerce`.
 
-This is v2. v1 (hand-rolled, no LangGraph) lives at `../BaseAgent/` in the
-same repo root, kept for reference only — not maintained, do not edit it.
-See [[architecture]] for why v2 replaced it.
 
 ## Pipeline
 

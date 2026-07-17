@@ -12,7 +12,7 @@ description: >
 
 Reconcile `.claude/context/*.md` so they reflect current reality. This
 skill is the only thing that should write to `action_history.md` — see
-`.claude/context/ctx_mngr_guidebook.md` for the full file-by-file contract
+`.claude/context/ctx_guidebook.md` for the full file-by-file contract
 before making changes if you haven't read it this session.
 
 ## What this skill does, in order
@@ -52,7 +52,7 @@ before making changes if you haven't read it this session.
 - Does not touch code.
 - Does not decide what counts as "done" — that's set by kanban.md's state
   when this skill is invoked, not by re-deriving it from git.
-- Does not rewrite `ctx_mngr_guidebook.md` — that file describes the
+- Does not rewrite `ctx_guidebook.md` — that file describes the
   workflow itself and changes rarely, on explicit request only.
 - Does not duplicate `git log`/`git diff` output into these files — link
   to what git already tells you (commit hash if useful), write only what

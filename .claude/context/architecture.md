@@ -94,50 +94,7 @@ docstring.
 
 ---
 
-## 4. v1 → v2 rewrite: LangGraph/LangChain replaces hand-written pipeline code (2026)
-
-**Decision:** replaced `BaseAgent/agent-template/` (class-based: `BaseModule`
-→ `ProducerModule`/`ConsumerModule` ABCs, `core/rules.py` JSON-driven
-`RuleEngine`, per-stage `modules/{scraper,ingester,informer,applier}/base_*.py`
-subclasses, CSS-selector `extract()`) with this repo (`agent-lg/`):
-`graphs/*.py` (4 generic LangGraph `StateGraph`s) + `core/spec.py`
-(`AgentSpec` dataclass) + `agents/*.py` (one file per agent: 2 Pydantic
-models, 3 prompts, rule functions, applier tools).
-
-**v1 stays in the repo** at `../BaseAgent/` for reference/rollback. Not
-maintained — do not add features there; port to v2 instead.
-
-**Why, stage by stage:**
-
-| Stage | v1 approach | v2 approach | Why v2 |
-|---|---|---|---|
-| Scraper | Per-site CSS selectors in `extract()` | `llm.with_structured_output(spec.item_model)` | New site = edit a Pydantic model + one prompt line, not write/maintain selectors that break when a site's markup changes |
-| Ingester | Hand-written `enrich()` / `build_report()` parsing | ReAct agent (if `enrich_tools` set) or single structured LLM call, forced into `report_model` | Parsing logic (e.g. "posted 2 days ago" → `posted_days_ago: int`) is exactly what LLMs are reliable at and CSS/regex is brittle at |
-| Informer | `core/rules.py` — `Rule`/`Cond` dataclasses loaded from `config/*_rules.json` | Rank via LLM structured `Ranking`; rules are **plain Python functions** `report_dict -> list[str]` in the agent file | JSON rule DSL (`Cond(field, op, value)`) needed its own mini-interpreter and IDE support for zero benefit over reading a 3-line Python function; conditions worth encoding declaratively (dotted-path field, `>=`, `contains`...) are exactly what a function body expresses more directly |
-| Applier | Subclass with per-site hand-written browser flows, `Vault` class | `create_react_agent` + `BROWSER_TOOLS` (7 generic `@tool`s: open/read/click/type/upload/save_session/close) + agent-specific tools | One ReAct agent replaces N per-site flows; the agent decides the click/type sequence at runtime instead of it being hardcoded, so new sites/forms don't need new code — only new tools if a new *capability* (not flow) is needed |
-
-**What did NOT change (deliberately):** `core/queue.py` and
-`core/datastore.py` are untouched — LangGraph orchestrates *within* a
-stage (a graph run), it doesn't do cross-process work distribution. The
-scale-out story (decision #1) is identical in v1 and v2.
-
-**Trade-off accepted:** LLM calls on every scraped page/item cost tokens
-and add latency, vs. free/instant CSS parsing. Mitigations noted in
-[[docs]] and original recommendation: cap `html[:120_000]` (already done
-in `graphs/scraper.py`), pre-strip boilerplate, or hybridize — keep
-selectors for a few high-volume stable sites, LLM extraction for
-long-tail/changing ones. Not implemented; revisit if scraping volume
-makes token cost material.
-
-**Correctness note:** LLM ranking (`Ranking` in `core/spec.py`) is
-non-deterministic across runs on the same report — acceptable for "score
-this job 0-100" (inherently fuzzy), would NOT be acceptable if any
-downstream logic needed the exact same report to always get the exact
-same score/category (e.g. dedup-by-score). No such logic exists today.
-
----
-
-## 5. Applier ends with `DONE`/`NEEDS_HUMAN`, never guesses (v1, kept in v2)
+## 4. Applier ends with `DONE`/`NEEDS_HUMAN`, never guesses (v1, kept in v2)
 
 **Decision:** the applier ReAct agent's prompt (`graphs/applier.py`)
 hard-requires it to end every run with either `DONE <summary>` or

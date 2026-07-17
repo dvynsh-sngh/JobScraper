@@ -1,4 +1,4 @@
-# ctx_mngr_guidebook.md — how to use `.claude/context/`
+# ctx_guidebook.md — how to use `.claude/context/`
 
 > Read this if you're a new agent picking up work on `agent-lg` and don't
 > know where to start, or if you're unsure when/how to update these files.
@@ -11,7 +11,7 @@
 | [[architecture]] | "Why is it built this way, what else was considered?" | Any time you make (or reverse) a non-obvious design choice |
 | [[kanban]] | "What's left to do, what's in progress, what just finished?" | Continuously while working — this is your scratch tracker |
 | [[action_history]] | "What changed in the past, and why, in order?" | Only via the `context_manager` skill (below) — not by hand |
-| ctx_mngr_guidebook.md (this file) | "How do these four fit together?" | Rarely — only if the workflow itself changes |
+| ctx_guidebook.md (this file) | "How do these four fit together?" | Rarely — only if the workflow itself changes |
 
 ## Reading order for a fresh agent
 
